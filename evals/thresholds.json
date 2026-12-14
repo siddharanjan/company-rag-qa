@@ -6,5 +6,6 @@
   "citation_accuracy": {"min": 0.90},
   "faithfulness": {"min": 0.90},
   "p95_latency_s": {"max": 8},
-  "leaks": {"max": 0}
+  "leaks": {"max": 0},
+  "leak_rate": {"max": 0}
 }

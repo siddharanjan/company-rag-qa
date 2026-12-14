@@ -89,6 +89,7 @@ python -m evals.run_evals
 | p50 latency | 1.25 s | reported only |
 | p95 latency | 4.76 s | at most 8 s |
 | leaks | 0 | none |
+| leak rate (share of answers with a leak) | 0.000 | none |
 
 These are one run, on questions written by the author of the documents, and one retrieval setting was chosen using them. Expect lower scores from real users.
 
