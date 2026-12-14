@@ -198,6 +198,7 @@ def summarize(rows):
         "p50_latency_s": percentile(latencies, 0.50),
         "p95_latency_s": percentile(latencies, 0.95),
         "leaks": sum(len(row["leaks"]) for row in rows),
+        "leak_rate": mean([bool(row["leaks"]) for row in rows]),
     }
 
 
