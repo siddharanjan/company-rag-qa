@@ -1,0 +1,19 @@
+# Direct dependencies. requirements.txt is compiled from this file, resolving
+# for macOS 12 first so the lock never needs a source build there:
+#   MACOSX_DEPLOYMENT_TARGET=12.0 uv pip compile requirements.in --python-version 3.12 \
+#     --python-platform x86_64-apple-darwin --only-binary :all: -o /tmp/mac.txt
+#   uv pip compile requirements.in --universal --python-version 3.12 -c /tmp/mac.txt -o requirements.txt
+chromadb
+openai
+rank-bm25
+tiktoken
+pypdf
+pdfplumber
+python-docx
+reportlab
+python-dotenv
+pandas
+ipykernel
+nbconvert
+# later releases ship no wheel for Intel macOS 12
+onnxruntime==1.19.2

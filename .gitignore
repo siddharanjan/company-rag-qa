@@ -1,0 +1,8 @@
+.venv/
+.idea/
+.env
+__pycache__/
+.ipynb_checkpoints/
+chroma_db/
+traces/
+evals/last_run.json
