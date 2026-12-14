@@ -1,0 +1,38 @@
+name: evals
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# a newer push replaces the running job, which saves API calls
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # the first key that is set is used, see PROVIDERS in rag_pipeline.py
+      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install --only-binary=:all: -r requirements.txt
+      - run: python rag_pipeline.py ingest
+      - run: python -m evals.run_evals
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: eval-results
+          path: evals/last_run.json
+          if-no-files-found: ignore
