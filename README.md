@@ -65,7 +65,7 @@ The role filter runs inside both searches, before ranking: as a `where` clause i
 
 ## How it works
 
-1. `fs_tools.py` finds and loads files. `parsing.py` turns PDF, DOCX and Markdown into headings, text and tables.
+1. `fs_tools.py` finds and loads files. `parsing.py` turns PDF, DOCX, Markdown and TXT into headings, text and tables.
 2. `chunking.py` makes one chunk per section, splitting long ones between blocks. Tables stay whole.
 3. `rag_pipeline.py` stores the chunks in Chroma and merges vector and BM25 results with reciprocal rank fusion, keeping the top 5.
 4. `qa_engine.py` asks the model for claims with source numbers. If any claim lacks a valid one, the whole answer is refused.

@@ -1,9 +1,10 @@
-"""Turn PDF, DOCX and Markdown files into headings, text and tables.
+"""Turn PDF, DOCX, Markdown and plain text files into headings, text and tables.
 
 Every parser returns a list of (kind, value) blocks in reading order:
 ("heading", (level, text)), ("text", str) or ("table", rows).
 """
 
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -20,10 +21,12 @@ def load_document(path):
     if not result["success"]:
         raise RuntimeError(result["error"])
 
-    # read_file returns flat text, which is enough for Markdown only
+    # read_file returns flat text, which is enough for Markdown and plain text only
     extension = path.suffix.lower()
     if extension == ".md":
         blocks = parse_markdown(result["content"])
+    elif extension == ".txt":
+        blocks = parse_text(result["content"])
     elif extension == ".docx":
         blocks = parse_docx(path)
     elif extension == ".pdf":
@@ -73,6 +76,11 @@ def parse_markdown(text):
             flush()
     flush()
     return blocks
+
+
+def parse_text(text):
+    # plain text has no markup, so blank lines are the only structure
+    return [("text", part.strip()) for part in re.split(r"\n\s*\n", text) if part.strip()]
 
 
 def parse_docx(path):
